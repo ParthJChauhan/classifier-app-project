@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Info Classifier — Neural Multi-Modal Routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Cyber Background Grid & Glows -->
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="cyber-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo-wrap">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div class="logo-pulse-ring"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span class="neon-title">AI INFO</span> CLASSIFIER
+            <span class="version-tag">v2.4-NEO</span>
+          </div>
+          <div class="brand-subtitle">Multi-Modal Ticket & Data Routing Engine</div>
+        </div>
+      </div>
+
+      <!-- Agent Status & Controls -->
+      <div class="header-actions">
+        <!-- Live Agent Badge -->
+        <div class="agent-badge" id="agentBadge" title="Classification Agent Status">
+          <span class="status-dot-pulse"></span>
+          <span class="agent-badge-text" id="agentBadgeText">AI Classifier Agent <strong class="neon-status">[Ready]</strong></span>
+        </div>
+
+        <!-- Quick Summary Stats Pill -->
+        <div class="stats-pill" id="statsPill">
+          <div class="stat-item" title="Total Classified Items">
+            <span class="stat-label">Processed</span>
+            <span class="stat-val" id="statProcessedCount">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" title="Auto Urgency Sorting Status">
+            <span class="stat-label">Urgency Sort</span>
+            <span class="stat-val stat-neon-cyan" id="statSortMode">Active (P1&rarr;P4)</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item" title="Critical/High Escalations">
+            <span class="stat-label">Escalated</span>
+            <span class="stat-val stat-neon-red" id="statEscalationsCount">0</span>
+          </div>
+        </div>
+
+        <!-- Settings Button -->
+        <button type="button" class="btn-cyber-outline" id="btnOpenSettings" title="Configure Gemini LLM API Key">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="btn-text">Settings</span>
+          <span class="key-indicator" id="keyActiveIndicator" title="Live Gemini Mode active"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+    <!-- Top Showcase Banner -->
+    <section class="banner-hero">
+      <div class="hero-content">
+        <h1 class="hero-headline">Instant Multi-Modal Ticket Categorisation</h1>
+        <p class="hero-description">
+          Detects Exigency, Emergency, Crisis, Immediacy, Gravity, Priority & Haste. Decomposes unlimited sentences simultaneously into distinct priority-ranked items sorted by urgency level (Most Important &rarr; Critical &rarr; High &rarr; Medium &rarr; Low).
+        </p>
+      </div>
+    </section>
+
+    <!-- INPUT HUB (Multi-Modal Input Card) -->
+    <section class="cyber-card input-hub" id="inputHubSection">
+      <!-- Card Cyber Header -->
+      <div class="card-top-bar">
+        <div class="card-title-group">
+          <div class="corner-indicator"></div>
+          <h2 class="card-title">INPUT HUB</h2>
+          <span class="card-badge-neon">Multi-Modal Receiver</span>
+        </div>
+
+        <!-- Input Mode Tabs -->
+        <div class="tab-pills" role="tablist">
+          <button type="button" class="tab-pill active" data-tab="text" id="tabBtnText" role="tab" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Raw Text / Ticket</span>
+          </button>
+          <button type="button" class="tab-pill" data-tab="file" id="tabBtnFile" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>File & Logs (.txt, .csv)</span>
+          </button>
+          <button type="button" class="tab-pill" data-tab="image" id="tabBtnImage" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Screenshot / Image</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="tab-content-container">
+        <!-- 1. TEXT TAB -->
+        <div class="tab-pane active" id="paneText" role="tabpanel">
+          <div class="textarea-wrapper">
+            <div class="textarea-header">
+              <span class="textarea-label">UNSTRUCTURED CONTENT / LOG STREAM</span>
+              <div class="textarea-actions">
+                <button type="button" class="btn-ghost-sm" id="btnPasteClipboard" title="Paste from clipboard">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  </svg>
+                  Paste
+                </button>
+                <button type="button" class="btn-ghost-sm" id="btnClearText" title="Clear text">Clear</button>
+              </div>
+            </div>
+            <textarea 
+              id="mainTextInput" 
+              class="cyber-textarea" 
+              placeholder="Paste raw unstructured email, student complaint, transaction error log, or service grievance here... (e.g. 'Server outage on node 4 with error 502, user transaction failed with amount $340...')"
+              rows="6"
+              spellcheck="false"
+            ></textarea>
+            <div class="textarea-footer">
+              <div class="char-count" id="charCount">0 characters &bull; 0 tokens (est.)</div>
+              <div class="supported-tags">Supports: Plain Text, Markdown, Stack Traces, CSV Snippets</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. FILE DROPZONE TAB -->
+        <div class="tab-pane" id="paneFile" role="tabpanel">
+          <div class="dropzone-area" id="fileDropzone">
+            <input type="file" id="fileInput" class="file-hidden-input" accept=".txt,.csv,.log,.json,.tsv,.md">
+            <div class="dropzone-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M12 18v-6"></path>
+                <path d="m9 15 3-3 3 3"></path>
+              </svg>
+            </div>
+            <div class="dropzone-text">
+              <div class="drop-title">Drag & drop files or <span class="neon-link">browse system</span></div>
+              <div class="drop-subtitle">Supports raw system logs, complaint exports (.txt, .csv, .log, .json)</div>
+            </div>
+          </div>
+
+          <!-- File Uploaded Preview Card -->
+          <div class="uploaded-file-card hidden" id="filePreviewCard">
+            <div class="file-info-col">
+              <div class="file-icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <div class="file-meta">
+                <span class="file-name" id="previewFileName">ticket_log_export.txt</span>
+                <span class="file-size" id="previewFileSize">14.2 KB &bull; Text File</span>
+              </div>
+            </div>
+            <div class="file-snippet-view" id="previewFileSnippet"></div>
+            <button type="button" class="btn-remove-file" id="btnRemoveFile" title="Remove file">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. IMAGE / SCREENSHOT DROPZONE TAB -->
+        <div class="tab-pane" id="paneImage" role="tabpanel">
+          <div class="dropzone-area" id="imageDropzone">
+            <input type="file" id="imageInput" class="file-hidden-input" accept="image/png,image/jpeg,image/webp,image/gif">
+            <div class="dropzone-icon image-neon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div class="dropzone-text">
+              <div class="drop-title">Drop error screenshot or <span class="neon-link">upload receipt</span></div>
+              <div class="drop-subtitle">Visual OCR & Multimodal classification (.png, .jpg, .webp)</div>
+            </div>
+          </div>
+
+          <!-- Image Preview Container -->
+          <div class="uploaded-image-card hidden" id="imagePreviewCard">
+            <div class="image-thumbnail-box">
+              <img id="imagePreviewImg" src="" alt="Uploaded visual input preview">
+              <div class="image-scan-grid"></div>
+            </div>
+            <div class="image-meta-info">
+              <div class="image-name" id="previewImageName">screenshot_error_502.png</div>
+              <div class="image-dimensions" id="previewImageDimensions">1920x1080 &bull; 245 KB</div>
+              <div class="image-ocr-prompt">
+                <input type="text" id="imageAnnotationInput" class="cyber-mini-input" placeholder="Optional context or error note (e.g. Gateway freeze screenshot)...">
+              </div>
+            </div>
+            <button type="button" class="btn-remove-file" id="btnRemoveImage" title="Remove image">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Preset Buttons / Chips -->
+      <div class="preset-section">
+        <span class="preset-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Quick Presets:
+        </span>
+        <div class="preset-chips-list">
+          <button type="button" class="preset-chip chip-highlight-neon" data-preset="exigency_multi" title="Test 5 sentences with exigency, accident, emergency, urgency ranking">
+            <span class="chip-accent-dot dot-red"></span>
+            🚨 Exigency & 5-Sentence Stream
+          </button>
+          <button type="button" class="preset-chip" data-preset="multi_split" title="Test 2 sentences with different urgency levels">
+            <span class="chip-accent-dot dot-amber"></span>
+            ⚡ Multi-Urgency (2 Sentences)
+          </button>
+          <button type="button" class="preset-chip" data-preset="payment">
+            <span class="chip-accent-dot dot-amber"></span>
+            Payment Error 502
+          </button>
+          <button type="button" class="preset-chip" data-preset="cafeteria">
+            <span class="chip-accent-dot dot-cyan"></span>
+            Hostel Cafeteria Feedback
+          </button>
+          <button type="button" class="preset-chip" data-preset="academic">
+            <span class="chip-accent-dot dot-violet"></span>
+            Urgent Faculty Query
+          </button>
+          <button type="button" class="preset-chip" data-preset="infrastructure">
+            <span class="chip-accent-dot dot-green"></span>
+            Data Center Fiber Cut
+          </button>
+          <button type="button" class="preset-chip" data-preset="grievance">
+            <span class="chip-accent-dot dot-red"></span>
+            Ragging & Harassment Notice
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Trigger: Prominent Neon Green Button -->
+      <div class="action-trigger-row">
+        <button type="button" class="btn-categorise" id="btnCategorise">
+          <span class="btn-glow-pulse"></span>
+          <span class="btn-inner-content">
+            <svg class="categorise-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="categorise-text">Categorise</span>
+            <svg class="chevron-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Animated Scanning Pulse & Cyber Hologram Loader -->
+      <div class="scan-loader-container hidden" id="scanLoader">
+        <div class="scanner-bar-beam"></div>
+        <div class="scanner-status-box">
+          <div class="cyber-spinner"></div>
+          <div class="scanner-text-col">
+            <div class="scanner-headline" id="scannerStepTitle">NEURAL SCAN IN PROGRESS...</div>
+            <div class="scanner-subtext" id="scannerStepSub">Tokenizing semantic stream & extracting entities</div>
+          </div>
+          <div class="scanner-progress-num" id="scannerProgressVal">42%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTPUT DASHBOARD (Classified Results) -->
+    <section class="dashboard-section" id="outputSection">
+      <!-- Dashboard Controls & Filter Bar -->
+      <div class="dashboard-controls-card">
+        <div class="controls-left">
+          <div class="section-title-wrap">
+            <h2 class="dashboard-title">CLASSIFICATION PANEL</h2>
+            <span class="count-tag" id="resultsCountTag">0 records</span>
+          </div>
+
+          <!-- Realtime Search Bar -->
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchFilterInput" class="search-input" placeholder="Filter entities, routing, keywords...">
+          </div>
+        </div>
+
+        <div class="controls-right">
+          <!-- Category Filter -->
+          <div class="filter-select-group">
+            <label for="categoryFilter" class="filter-label">Domain:</label>
+            <select id="categoryFilter" class="cyber-select">
+              <option value="ALL">All Domains (5)</option>
+              <option value="Technical & Infrastructure">[Technical & Infrastructure]</option>
+              <option value="Accounts & Finance">[Accounts & Finance]</option>
+              <option value="Facility & Services">[Facility & Services]</option>
+              <option value="Grievance & Escalation">[Grievance & Escalation]</option>
+              <option value="Academic & Admissions">[Academic & Admissions]</option>
+            </select>
+          </div>
+
+          <!-- Urgency Filter -->
+          <div class="filter-select-group">
+            <label for="urgencyFilter" class="filter-label">Urgency:</label>
+            <select id="urgencyFilter" class="cyber-select">
+              <option value="ALL">All Levels</option>
+              <option value="MOST_IMPORTANT">🚨 Most Important Only</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <!-- Sort Order Selector -->
+          <div class="filter-select-group">
+            <label for="sortOrderSelect" class="filter-label">Sort:</label>
+            <select id="sortOrderSelect" class="cyber-select">
+              <option value="urgency-desc">Urgency (Highest First)</option>
+              <option value="urgency-asc">Urgency (Lowest First)</option>
+              <option value="newest">Newest First</option>
+              <option value="domain">Domain</option>
+            </select>
+          </div>
+
+          <!-- Batch Export Buttons -->
+          <div class="export-btn-group">
+            <button type="button" class="btn-cyber-ghost" id="btnExportCSV" title="Export current list to CSV">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              CSV
+            </button>
+            <button type="button" class="btn-cyber-ghost" id="btnExportJSON" title="Export current list to JSON">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              JSON
+            </button>
+            <button type="button" class="btn-cyber-ghost btn-danger-ghost" id="btnClearHistory" title="Clear all results">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classified Results Container -->
+      <div class="results-list" id="resultsListContainer">
+        <!-- Empty State (Initial) -->
+        <div class="empty-state-card" id="emptyStateCard">
+          <div class="empty-icon-radar">
+            <div class="radar-circle circle-1"></div>
+            <div class="radar-circle circle-2"></div>
+            <div class="radar-circle circle-3"></div>
+            <div class="radar-beam"></div>
+          </div>
+          <div class="empty-title">Awaiting Multi-Modal Input</div>
+          <div class="empty-desc">
+            Type or paste a ticket, upload a document or screenshot, or click one of the quick presets above and press <strong class="neon-text-green">"Categorise"</strong> to trigger the classification neural agent.
+          </div>
+          <div class="empty-badges-row">
+            <span class="cat-pill pill-tech">[Technical & Infrastructure]</span>
+            <span class="cat-pill pill-finance">[Accounts & Finance]</span>
+            <span class="cat-pill pill-facility">[Facility & Services]</span>
+            <span class="cat-pill pill-grievance">[Grievance & Escalation]</span>
+            <span class="cat-pill pill-academic">[Academic & Admissions]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS MODAL: Gemini API Key & Inference Config -->
+  <div class="modal-backdrop hidden" id="settingsModalBackdrop">
+    <div class="cyber-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </div>
+          <h3 class="modal-title">Classifier Engine Settings</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="btnCloseSettings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="config-section">
+          <label class="config-label" for="geminiApiKeyInput">
+            <span>Gemini API Key (Optional)</span>
+            <span class="badge-optional">Live LLM Inference</span>
+          </label>
+          <div class="api-key-input-box">
+            <input type="password" id="geminiApiKeyInput" class="cyber-input" placeholder="AIzaSy... (Leave empty for smart offline heuristic model)">
+            <button type="button" class="btn-toggle-eye" id="btnToggleApiKeyVisibility" title="Toggle visibility">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <p class="config-helper-text">
+            Stored securely in your local browser sandbox (<code class="code-span">localStorage</code>). When provided, real-time Gemini Flash calls are executed for zero-shot categorization, OCR analysis, and entity extraction.
+          </p>
+        </div>
+
+        <div class="config-section">
+          <label class="config-label" for="geminiModelSelect">Gemini Model Choice</label>
+          <select id="geminiModelSelect" class="cyber-select full-width">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended - Fastest & Multi-Modal)</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash (High speed)</option>
+            <option value="gemini-1.5-pro">Gemini 1.5 Pro (Deep complex analysis)</option>
+          </select>
+        </div>
+
+        <div class="config-callout-box">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-text">
+            <strong>Hybrid Intelligence Guarantee:</strong> If no API key is provided, the application automatically uses a hyper-accurate built-in NLP heuristics engine that extracts entities, urgency vectors, sentiment scores, and institutional action routing without sending any external requests.
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cyber-outline" id="btnTestApiKey">Test Connection</button>
+        <button type="button" class="btn-cyber-secondary" id="btnCancelSettings">Close</button>
+        <button type="button" class="btn-cyber-primary" id="btnSaveSettings">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
